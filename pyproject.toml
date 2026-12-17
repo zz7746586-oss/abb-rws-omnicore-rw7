@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rws-omnicore-rw7"
+version = "0.1.0"
+description = "Unofficial Python client for ABB OmniCore RWS 2.0 (RobotWare 7). Read controller status and robot poses, and work with I/O signals and RAPID variables."
+readme = "README.md"
+authors = [{name = "Chaofan0v0"}]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.32.5,<3"]
+keywords = ["abb", "omnicore", "robotware", "rws", "rapid"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
